@@ -1,17 +1,21 @@
+import { useContext } from "react"
+import { TaskContext } from "../context/TaskContext"
 
 type TaskItemProps = {
   title: string
-  id: string
-  done: boolean
-  changeTask: (id: string) => void
-  removeTask: (id: string) => void
+  id: number
+  completed: boolean
+  // changeTask: (id: string) => void
+  // removeTask: (id: string) => void
 }
 
 
-function TaskItem({ id, title, done, changeTask, removeTask }: TaskItemProps) {
+function TaskItem({ id, title, completed }: TaskItemProps) {
+
+  const {changeTasks, removeTask} = useContext(TaskContext)
 
   const handleChangeTask = () => {
-    changeTask(id)
+    changeTasks(id)
   }
 
   const handleRemoveTask = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -23,7 +27,7 @@ function TaskItem({ id, title, done, changeTask, removeTask }: TaskItemProps) {
     <div
       onClick={handleChangeTask}
       className="task-item"
-      style={{ backgroundColor: done ? 'green' : 'red' }}
+      style={{ backgroundColor: completed ? 'green' : 'red' }}
     >
       <h2>{title}</h2>
       <button onClick={handleRemoveTask}>X</button>
